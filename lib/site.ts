@@ -55,27 +55,61 @@ export type Service = {
   icon: IconName;
 };
 
-export const services: Service[] = [
-  { title: "Psicologia Infantil", icon: "child" },
-  { title: "Psicoterapia", icon: "chat" },
-  { title: "ABA", icon: "puzzle" },
+export type ServiceGroup = {
+  title: string;
+  description: string;
+  icon: IconName;
+  services: Service[];
+};
+
+export const serviceGroups: ServiceGroup[] = [
   {
-    title: "Avaliação e Intervenção Neuropsicológica",
+    title: "Avaliação e Diagnóstico",
+    description:
+      "Processos estruturados para compreender o perfil cognitivo, neuropsicológico e de aprendizagem da criança, orientando o plano de cuidado.",
     icon: "brain",
+    services: [
+      {
+        title: "Avaliação e Intervenção Neuropsicológica",
+        icon: "brain",
+      },
+      {
+        title: "Avaliação Psicopedagógica",
+        icon: "clipboard",
+      },
+      {
+        title: "Neuropsicologia aplicada às dificuldades de aprendizagem",
+        icon: "bulb",
+      },
+    ],
   },
-  { title: "Intervenção Precoce", icon: "sprout" },
-  { title: "Treinamento Parental", icon: "family" },
-  { title: "Psicopedagogia e Educação Especial", icon: "book" },
-  { title: "Avaliação Psicopedagógica", icon: "clipboard" },
-  { title: "ABA aplicada à Educação", icon: "blocks" },
   {
-    title: "Neuropsicologia aplicada às dificuldades de aprendizagem",
-    icon: "bulb",
+    title: "Intervenção e Acompanhamento",
+    description:
+      "Atendimentos e treinamentos individualizados para desenvolver habilidades, reduzir dificuldades e apoiar a família no dia a dia.",
+    icon: "puzzle",
+    services: [
+      { title: "Psicologia Infantil", icon: "child" },
+      { title: "Psicoterapia", icon: "chat" },
+      { title: "ABA", icon: "puzzle" },
+      { title: "Intervenção Precoce", icon: "sprout" },
+      { title: "Treinamento Parental", icon: "family" },
+      {
+        title: "Psicomotricidade/Grafomotricidade para a escrita",
+        icon: "pencil",
+      },
+    ],
   },
-  { title: "Suporte para Inclusão Escolar", icon: "school" },
   {
-    title: "Psicomotricidade/Grafomotricidade para a escrita",
-    icon: "pencil",
+    title: "Educação e Inclusão",
+    description:
+      "Suporte pedagógico e inclusivo para favorecer a aprendizagem, a autonomia e a participação escolar.",
+    icon: "school",
+    services: [
+      { title: "Psicopedagogia e Educação Especial", icon: "book" },
+      { title: "ABA aplicada à Educação", icon: "blocks" },
+      { title: "Suporte para Inclusão Escolar", icon: "school" },
+    ],
   },
 ];
 

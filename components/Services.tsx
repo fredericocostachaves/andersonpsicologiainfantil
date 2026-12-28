@@ -1,5 +1,11 @@
 import { Icon } from "./Icon";
-import { services, whatsappUrl } from "@/lib/site";
+import { serviceGroups, whatsappUrl } from "@/lib/site";
+
+const groupAccents = [
+  "bg-lightblue text-primary group-hover/group:bg-primary group-hover/group:text-white",
+  "bg-primary text-white group-hover/group:bg-navy",
+  "bg-sun text-navy group-hover/group:bg-primary group-hover/group:text-white",
+];
 
 export function Services() {
   return (
@@ -26,23 +32,47 @@ export function Services() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
+        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
+          {serviceGroups.map((group, index) => (
             <article
-              key={service.title}
-              className="group relative flex items-start gap-4 rounded-2xl border border-navy/8 bg-white p-5 shadow-[0_10px_30px_-24px_rgba(15,46,92,0.4)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_40px_-26px_rgba(30,99,214,0.55)]"
+              key={group.title}
+              className="group/group relative flex flex-col rounded-3xl border border-navy/8 bg-white p-6 shadow-[0_14px_36px_-28px_rgba(15,46,92,0.45)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/25 hover:shadow-[0_24px_50px_-30px_rgba(30,99,214,0.5)] sm:p-7"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lightblue text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
-                <Icon name={service.icon} size={24} />
-              </span>
-              <span className="pt-0.5">
-                <span className="mb-1 block text-[0.65rem] font-bold tracking-[0.18em] text-ink/35 transition-colors group-hover:text-sky">
-                  {String(index + 1).padStart(2, "0")}
+              <div className="flex items-start gap-4">
+                <span
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200 ${groupAccents[index % groupAccents.length]}`}
+                >
+                  <Icon name={group.icon} size={24} />
                 </span>
-                <h3 className="text-[0.98rem] font-bold leading-snug text-navy">
-                  {service.title}
-                </h3>
-              </span>
+                <div className="pt-0.5">
+                  <span className="block text-[0.65rem] font-bold tracking-[0.18em] text-ink/35">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-1 text-lg font-bold leading-snug text-navy">
+                    {group.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-ink/75">
+                {group.description}
+              </p>
+
+              <ul className="mt-6 space-y-2.5 border-t border-navy/8 pt-5">
+                {group.services.map((service) => (
+                  <li
+                    key={service.title}
+                    className="flex items-start gap-3 rounded-2xl bg-mist px-4 py-3"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-lightblue text-primary">
+                      <Icon name={service.icon} size={17} />
+                    </span>
+                    <span className="text-sm font-semibold leading-snug text-navy">
+                      {service.title}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
